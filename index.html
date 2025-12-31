@@ -34,8 +34,6 @@
             transition: transform 0.2s;
         }
 
-        .btn-start:active { transform: scale(0.9); background: rgba(255, 0, 85, 0.2); }
-
         /* MESSAGE CONTAINER */
         #message-container {
             display: none; padding: 25px; z-index: 50; max-width: 85%;
@@ -43,7 +41,6 @@
             animation: slideUp 1s ease-out forwards;
         }
 
-        /* EFFET LUMIÈRE SUR LES PHRASES */
         h1 { 
             font-size: 2.2rem; color: #fff; 
             text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055;
@@ -53,8 +50,21 @@
         p { 
             font-size: 1rem; line-height: 1.5; margin-bottom: 12px; 
             color: #fff; opacity: 0;
-            text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 20px rgba(255, 0, 85, 0.3);
+            text-shadow: 0 0 10px rgba(255,255,255,0.7);
             animation: fadeInText 0.8s ease-out forwards;
+        }
+
+        /* Signature en bas à droite */
+        .credit {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-shadow: 0 0 5px #ff0055;
+            z-index: 60;
+            font-style: italic;
+            display: none; /* Apparaît après le clic */
         }
 
         /* Apparition cadencée */
@@ -63,7 +73,7 @@
         p:nth-child(4) { animation-delay: 2.5s; }
         p:nth-child(5) { animation-delay: 3.5s; }
         p:nth-child(6) { animation-delay: 4.5s; }
-        .signature { animation-delay: 5.5s; color: #ff0055; text-shadow: 0 0 10px #ff0055; font-weight: bold; }
+        .signature { animation-delay: 5.5s; color: #ff0055; font-weight: bold; }
 
         @keyframes pulse {
             0%, 100% { box-shadow: 0 0 10px #ff0055; transform: scale(1); }
@@ -111,6 +121,8 @@
         <p class="signature">Avec toute mon amitié et ma reconnaissance.</p>
     </div>
 
+    <div class="credit" id="footerCredit">by Cookie</div>
+
     <script>
         const canvas = document.getElementById('fireworksCanvas');
         const ctx = canvas.getContext('2d');
@@ -119,27 +131,22 @@
         let particles = [];
 
         function launch() {
-            // Musique (ton MP3 local)
             const music = document.getElementById('audioPlayer');
             music.play();
 
-            // Disparition de l'overlay et apparition du texte
             document.getElementById('overlay').style.opacity = '0';
             setTimeout(() => {
                 document.getElementById('overlay').style.display = 'none';
                 document.getElementById('message-container').style.display = 'block';
+                document.getElementById('footerCredit').style.display = 'block';
             }, 800);
             
-            // Démarrage des feux d'artifices et confettis infinis
             startFestivities();
         }
 
         function startFestivities() {
-            // 1. Feux d'artifice (Particules sur Canvas)
             animate();
             setInterval(createFirework, 700);
-
-            // 2. Confettis infinis (Pluie continue)
             setInterval(() => {
                 confetti({
                     particleCount: 50,
@@ -148,8 +155,6 @@
                     colors: ['#ff0055', '#ffffff', '#00ffcc']
                 });
             }, 1000);
-
-            // 3. Ballons infinis
             setInterval(createBalloon, 600);
         }
 
