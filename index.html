@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 - Killswitch Lullaby</title>
+    <title>2027 - Killswitch Lullaby</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         body, html {
@@ -41,14 +41,14 @@
             animation: slideUp 1s ease-out forwards;
         }
 
-        h1 { 
-            font-size: 2.2rem; color: #fff; 
+        h1 {
+            font-size: 2.2rem; color: #fff;
             text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055;
             margin-bottom: 20px;
         }
 
-        p { 
-            font-size: 1rem; line-height: 1.5; margin-bottom: 12px; 
+        p {
+            font-size: 1rem; line-height: 1.5; margin-bottom: 12px;
             color: #fff; opacity: 0;
             text-shadow: 0 0 10px rgba(255,255,255,0.7);
             animation: fadeInText 0.8s ease-out forwards;
@@ -64,7 +64,7 @@
             text-shadow: 0 0 5px #ff0055;
             z-index: 60;
             font-style: italic;
-            display: none; /* Apparaît après le clic */
+            display: none;
         }
 
         /* Apparition cadencée */
@@ -101,22 +101,23 @@
 </head>
 <body>
 
-    <audio id="audioPlayer" loop>
-        <source src="music.mp3" type="audio/mpeg">
+    <audio id="audioPlayer" loop preload="auto">
+        <!-- Remplace l'URL ci-dessous par ton propre fichier (ex: music-2027.mp3) -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=ambient-piano-logo-124477.mp3" type="audio/mpeg">
     </audio>
 
     <canvas id="fireworksCanvas"></canvas>
 
     <div id="overlay">
-        <button class="btn-start" onclick="launch()">Entrer en 2026 ✨</button>
+        <button class="btn-start" onclick="launch()">Entrer en 2027 ✨</button>
     </div>
 
     <div id="message-container">
-        <h1>Bonne année 2026</h1>
+        <h1>Bonne année 2027</h1>
         <p>En entrant dans cette nouvelle année, je ressens le besoin de te dire merci, simplement et honnêtement.</p>
         <p>Je suis reconnaissant de t’avoir dans ma vie, pour ta présence constante, ton écoute et ton soutien.</p>
         <p>Ta place compte, et je mesure la chance que j’ai de pouvoir avancer avec toi.</p>
-        <p>Pour 2026, je te souhaite le meilleur : la paix, la réussite, et des sourires sincères.</p>
+        <p>Pour 2027, je te souhaite le meilleur : la paix, la réussite, et des sourires sincères.</p>
         <p>J’espère que cette année t’apportera de belles surprises.</p>
         <p class="signature">Avec toute mon amitié et ma reconnaissance.</p>
     </div>
@@ -126,13 +127,23 @@
     <script>
         const canvas = document.getElementById('fireworksCanvas');
         const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
         let particles = [];
+        let festivitiesStarted = false;
 
         function launch() {
             const music = document.getElementById('audioPlayer');
-            music.play();
+            music.volume = 0.7;
+            music.play().catch(() => {
+                // Si le lien distant est bloqué ou indisponible, l'animation continue quand même
+            });
 
             document.getElementById('overlay').style.opacity = '0';
             setTimeout(() => {
@@ -140,8 +151,11 @@
                 document.getElementById('message-container').style.display = 'block';
                 document.getElementById('footerCredit').style.display = 'block';
             }, 800);
-            
-            startFestivities();
+
+            if (!festivitiesStarted) {
+                festivitiesStarted = true;
+                startFestivities();
+            }
         }
 
         function startFestivities() {
