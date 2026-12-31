@@ -3,217 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027 - Killswitch Lullaby</title>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <title>Bonne Année 2027 ✨</title>
     <style>
-        body, html {
-            margin: 0; padding: 0; width: 100%; height: 100%;
-            background: #000; color: white;
-            font-family: 'Segoe UI', sans-serif; overflow: hidden;
-            display: flex; justify-content: center; align-items: center;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        canvas { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
-
-        /* ÉCRAN DE DÉPART */
-        #overlay {
-            position: absolute; width: 100%; height: 100%;
-            background: black; z-index: 100;
-            display: flex; justify-content: center; align-items: center;
-            transition: opacity 0.8s ease;
+        body {
+            background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn-start {
-            font-size: 1.3rem; color: #fff; border: 2px solid #ff0055;
-            padding: 18px 35px; border-radius: 50px;
-            background: transparent; cursor: pointer;
-            box-shadow: 0 0 15px #ff0055;
-            animation: pulse 2s infinite;
-            z-index: 101;
-            text-transform: uppercase; letter-spacing: 2px;
-            transition: transform 0.2s;
-        }
-
-        /* MESSAGE CONTAINER */
-        #message-container {
-            display: none; padding: 25px; z-index: 50; max-width: 85%;
-            text-align: center;
-            animation: slideUp 1s ease-out forwards;
-        }
-
-        h1 {
-            font-size: 2.2rem; color: #fff;
-            text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 1rem; line-height: 1.5; margin-bottom: 12px;
-            color: #fff; opacity: 0;
-            text-shadow: 0 0 10px rgba(255,255,255,0.7);
-            animation: fadeInText 0.8s ease-out forwards;
-        }
-
-        /* Signature en bas à droite */
-        .credit {
+        canvas {
             position: fixed;
-            bottom: 15px;
-            right: 15px;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
-            text-shadow: 0 0 5px #ff0055;
-            z-index: 60;
-            font-style: italic;
-            display: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        /* Apparition cadencée */
-        p:nth-child(2) { animation-delay: 0.5s; }
-        p:nth-child(3) { animation-delay: 1.5s; }
-        p:nth-child(4) { animation-delay: 2.5s; }
-        p:nth-child(5) { animation-delay: 3.5s; }
-        p:nth-child(6) { animation-delay: 4.5s; }
-        .signature { animation-delay: 5.5s; color: #ff0055; font-weight: bold; }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 10px #ff0055; transform: scale(1); }
-            50% { box-shadow: 0 0 30px #ff0055; transform: scale(1.05); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInText {
-            to { opacity: 1; }
+        #balloons-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
         }
 
         .balloon {
-            position: absolute; bottom: -100px; width: 40px; height: 55px;
-            border-radius: 50%; z-index: 5; animation: rise 6s linear forwards;
+            position: absolute;
+            bottom: -160px;
+            width: var(--size, 56px);
+            height: calc(var(--size, 56px) * 1.25);
+            border-radius: 50% 50% 47% 47% / 56% 56% 42% 42%;
+            background:
+                /* Reflet principal façon ballon métallisé */
+                radial-gradient(ellipse 30% 18% at 32% 22%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 250, 220, 0.7) 45%, transparent 100%),
+                /* Reflet secondaire en bas à droite */
+                radial-gradient(ellipse 25% 15% at 72% 76%, rgba(255, 236, 150, 0.65) 0%, transparent 100%),
+                /* Base or métallisé */
+                linear-gradient(135deg,
+                    #fff6c2 0%,
+                    #f5d061 18%,
+                    #d49b24 38%,
+                    #f9e28a 56%,
+                    #b87c14 78%,
+                    #6e4704 100%
+                );
+            box-shadow:
+                inset -10px -14px 20px rgba(72, 42, 0, 0.6),
+                inset 6px 8px 16px rgba(255, 252, 225, 0.7),
+                0 0 22px rgba(245, 200, 75, 0.45);
+            opacity: var(--opacity, 0.95);
+            animation: balloonRise var(--duration, 10s) linear var(--delay, 0s) infinite;
+            will-change: transform;
         }
 
-        @keyframes rise {
-            to { transform: translateY(-120vh) rotate(15deg); }
+        /* Petit nœud doré en bas du ballon */
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 11px;
+            height: 8px;
+            background: linear-gradient(to bottom, #f5d061, #8a5a0a);
+            clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
         }
-    </style>
-</head>
-<body>
 
-    <audio id="audioPlayer" loop preload="auto">
-        <!-- Remplace l'URL ci-dessous par ton propre fichier (ex: music-2027.mp3) -->
-        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=ambient-piano-logo-124477.mp3" type="audio/mpeg">
-    </audio>
-
-    <canvas id="fireworksCanvas"></canvas>
-
-    <div id="overlay">
-        <button class="btn-start" onclick="launch()">Entrer en 2027 ✨</button>
-    </div>
-
-    <div id="message-container">
-        <h1>Bonne année 2027</h1>
-        <p>En entrant dans cette nouvelle année, je ressens le besoin de te dire merci, simplement et honnêtement.</p>
-        <p>Je suis reconnaissant de t’avoir dans ma vie, pour ta présence constante, ton écoute et ton soutien.</p>
-        <p>Ta place compte, et je mesure la chance que j’ai de pouvoir avancer avec toi.</p>
-        <p>Pour 2027, je te souhaite le meilleur : la paix, la réussite, et des sourires sincères.</p>
-        <p>J’espère que cette année t’apportera de belles surprises.</p>
-        <p class="signature">Avec toute mon amitié et ma reconnaissance.</p>
-    </div>
-
-    <div class="credit" id="footerCredit">by Cookie</div>
-
-    <script>
-        const canvas = document.getElementById('fireworksCanvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        /* Ficelle brillante */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: calc(100% + 2px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 75px;
+            background: linear-gradient(to bottom, rgba(255, 232, 145, 0.9), rgba(255, 232, 145, 0));
         }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
 
-        let particles = [];
-        let festivitiesStarted = false;
-
-        function launch() {
-            const music = document.getElementById('audioPlayer');
-            music.volume = 0.7;
-            music.play().catch(() => {
-                // Si le lien distant est bloqué ou indisponible, l'animation continue quand même
-            });
-
-            document.getElementById('overlay').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('overlay').style.display = 'none';
-                document.getElementById('message-container').style.display = 'block';
-                document.getElementById('footerCredit').style.display = 'block';
-            }, 800);
-
-            if (!festivitiesStarted) {
-                festivitiesStarted = true;
-                startFestivities();
+        @keyframes balloonRise {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(-3deg);
+            }
+            25% {
+                transform: translate3d(var(--sway, 20px), -32vh, 0) rotate(4deg);
+            }
+            50% {
+                transform: translate3d(calc(var(--sway, 20px) * -0.7), -64vh, 0) rotate(-4deg);
+            }
+            75% {
+                transform: translate3d(var(--sway, 20px), -96vh, 0) rotate(3deg);
+            }
+            100% {
+                transform: translate3d(0, -135vh, 0) rotate(-2deg);
             }
         }
 
-        function startFestivities() {
-            animate();
-            setInterval(createFirework, 700);
-            setInterval(() => {
-                confetti({
-                    particleCount: 50,
-                    spread: 70,
-                    origin: { y: 0.8 },
-                    colors: ['#ff0055', '#ffffff', '#00ffcc']
-                });
-            }, 1000);
-            setInterval(createBalloon, 600);
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 10, 15, 0.96);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: opacity 0.8s ease;
         }
 
-        class Particle {
-            constructor(x, y, color) {
-                this.x = x; this.y = y; this.color = color;
-                this.velocity = { x: (Math.random() - 0.5) * 12, y: (Math.random() - 0.5) * 12 };
-                this.alpha = 1;
-            }
-            draw() {
-                ctx.save(); ctx.globalAlpha = this.alpha;
-                ctx.beginPath(); ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
-                ctx.fillStyle = this.color; ctx.fill(); ctx.restore();
-            }
-            update() {
-                this.x += this.velocity.x; this.y += this.velocity.y;
-                this.alpha -= 0.015;
-            }
+        #startBtn {
+            padding: 16px 36px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 126, 95, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        function createFirework() {
-            const x = Math.random() * canvas.width;
-            const y = Math.random() * (canvas.height / 2);
-            const color = `hsl(${Math.random() * 360}, 100%, 60%)`;
-            for (let i = 0; i < 40; i++) particles.push(new Particle(x, y, color));
+        #startBtn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 35px rgba(255, 126, 95, 0.8);
         }
 
-        function animate() {
-            requestAnimationFrame(animate);
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, i) => {
-                if (p.alpha > 0) { p.update(); p.draw(); }
-                else particles.splice(i, 1);
-            });
+        #message-container {
+            display: none;
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1.5s ease forwards;
         }
 
-        function createBalloon() {
-            const b = document.createElement('div');
-            b.className = 'balloon';
-            b.style.left = Math.random() * 90 + '%';
-            b.style.background = `radial-gradient(circle at 30% 30%, white, ${['#ff0055', '#00ffcc', '#ffffff'][Math.floor(Math.random()*3)]})`;
-            document.body.appendChild(b);
-            setTimeout(() => b.remove(), 7000);
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 180, 123, 0.7);
+            margin-bottom: 16px;
+            animation: glow 2.5s ease-in-out infinite alternate;
         }
-    </script>
-</body>
-</html>
+
+        p {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #e2e8f0;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        #footerCredit {
+            display: none;
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.55);
+            letter-spacing:
